@@ -295,11 +295,18 @@ class OnnxVisionService(Vision, Reconfigurable):
         return_classifications: bool = False,
         return_detections: bool = False,
         return_object_point_clouds: bool = False,
+        return_detections_3d: bool = False,
         *,
         extra: Optional[Mapping[str, Any]] = None,
         timeout: Optional[float] = None,
+        **kwargs,
     ) -> CaptureAllResult:
-        """Capture image and detections from camera."""
+        """Capture image and detections from camera.
+
+        viam-sdk >= 0.84 passes return_detections_3d on every call; without
+        it here, every CaptureAllFromCamera fails with a TypeError. **kwargs
+        absorbs flags added by later SDKs. 3D detections are not produced.
+        """
         result = CaptureAllResult()
 
         if camera_name not in (self.camera_name, ""):
